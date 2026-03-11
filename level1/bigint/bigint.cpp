@@ -17,3 +17,68 @@
 // long
 // long long    1.8e19      12345678901234567890   "12345678901234567890"
 // size_t
+
+bigint::bigint(){
+    str = "0";
+}
+
+bigint::bigint(unsigned int num){
+    str = std::to_string(num);
+}
+		
+bigint::bigint(const bigint& source){
+    str = source.str;
+}
+
+std::string bigint::getStr()const{
+    return str;
+}
+
+bigint& bigint::operator=(const bigint& source){
+    if (this != &source)
+        str = source.str;
+    return *this;
+}
+
+// addition
+// from right to left
+// eg: 
+//     999
+// +     1
+// -------
+//    1000
+bigint bigint::operator+(const bigint& other)const{
+
+}
+
+bigint& bigint::operator+=(const bigint& other){
+
+}
+
+// increments
+bigint& operator++(); // ++x
+bigint operator++(int); // x++
+
+// shift with num
+bigint operator<<(unsigned int n)const;
+bigint operator>>(unsigned int n)const;
+bigint& operator<<=(unsigned int n);
+bigint& operator>>=(unsigned int n);
+
+//shift with object
+bigint operator<<(const bigint& other)const;
+bigint operator>>(const bigint& other)const;
+bigint& operator<<=(const bigint& other);
+bigint& operator>>=(const bigint& other);
+
+// ==, !=, <, >, <=, >=
+bool operator==(const bigint& other) const;
+bool operator!=(const bigint& other) const;
+bool operator<(const bigint& other) const;
+bool operator>(const bigint& other) const;
+bool operator<=(const bigint& other) const;
+bool operator>=(const bigint& other) const;
+
+// ~bigint();
+
+std::ostream& operator<<(std::ostream& output, const bigint& obj);
