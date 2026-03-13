@@ -44,26 +44,79 @@ bigint& bigint::operator=(const bigint& source){
 // from right to left
 // eg: 
 //     999
-// +     1
+// +    11
 // -------
-//    1000
+//    1010
 bigint bigint::operator+(const bigint& other)const{
+    int i = str.size() - 1;         // 999  2
+    int j = other.str.size() - 1;   // 11   1
+    int carry = 0;
+    std::string res;
 
+    while (i >= 0 || j >= 0 || carry){
+        int sum = carry;
+        if (i > 0){
+            sum += str[i] - '0';
+            i--;
+        }
+        if (j > 0){
+            sum += other.str[i] - '0';
+            j--;
+        }
+        res = char(sum % 10 + '0') + res;
+        carry = sum / 10;
+    }
+    
+    bigint r;
+    r.str = res;
+    return r;
 }
 
 bigint& bigint::operator+=(const bigint& other){
-
+    *this = *this + other;
+    return *this;
 }
 
 // increments
-bigint& operator++(); // ++x
-bigint operator++(int); // x++
+// ++x
+bigint& bigint::operator++(){
+    *this += bigint(1);
+    return *this;
+}
+
+// x++
+bigint bigint::operator++(int){
+    bigint tmp(*this);
+    ++(*this);
+    return tmp;
+}
 
 // shift with num
-bigint operator<<(unsigned int n)const;
-bigint operator>>(unsigned int n)const;
-bigint& operator<<=(unsigned int n);
-bigint& operator>>=(unsigned int n);
+// for example 42 << 3 = 42 000
+bigint bigint::operator<<(unsigned int n)const{
+    if (str == "0")
+        return *this;
+    bigint r;
+    r.str.append(n, '0');
+    return r;
+}
+
+bigint bigint::operator>>(unsigned int n)const{
+    *this = *this << n;
+    return *this;
+}
+
+bigint& bigint::operator<<=(unsigned int n){
+    if (n > str.size())
+        return bigint(0);
+    bigint r;
+    r.str = str.sub(0, str.size() - 0);
+    return r;
+}
+
+bigint& bigint::operator>>=(unsigned int n){
+
+}
 
 //shift with object
 bigint operator<<(const bigint& other)const;
