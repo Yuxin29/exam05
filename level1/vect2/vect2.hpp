@@ -2,15 +2,6 @@
 #define VECT2
 
 #include <iostream>
-
-// Your subject: vect2
-// Create a class vect2 representing a mathematical vector of dimension 2 containing ints.
-
-// the operator [] can be used to access the component of your vector (with 0 and 1), no bound checking is required.
-
-// #include "vect2.hpp"
-// #include <iostream>
-
 // int main()
 // {
 //     vect2 v1; // 0, 0
@@ -66,30 +57,29 @@ public:
     //     v2 += v3; // 2, 4
     //     v1 -= v2; // -2, -4
 
-    //increment / decrement / multiply
-    vect2 operator++();  //pre
-    vect2 operator--();   //pre
-    //post
-    //post
+    //reverse
+    vect2 operator-() const;
+
+    //increment / decrement
+    vect2& operator++();  //pre
+    vect2& operator--();   //pre
+    vect2 operator++(int);  //post
+    vect2 operator--(int);   //post
 
     //compare
     bool operator==(const vect2& other) const;
     bool operator!=(const vect2& other) const;
-    //     std::cout << "v1 == v3: " << (v1 == v3) << std::endl;
-    //     std::cout << "v1 == v1: " << (v1 == v1) << std::endl;
-    //     std::cout << "v1 != v3: " << (v1 != v3) << std::endl;
-    //     std::cout << "v1 != v1: " << (v1 != v1) << std::endl;
 
-    //getter
-}
+    // accessor
+    // the operator [] can be used to access the component of your vector (with 0 and 1), no bound checking is required.
+    int& operator[](int i);
+    const int& operator[](int i) const;
+};
 
 // Your function must be printable with the << operator such as:
 //         std::cout << v << std::endl;
 // produce the same output as:
 //         std::cout << "{" << v[0] << ", " << v[1] << "}" << std::endl;
-std::ostream& operator<<(std::ostream& os, const vect2& v){
-    os << "{ " << v.x << "," << v.y << " }";
-    return os;
-}
+std::ostream& operator<<(std::ostream& os, const vect2& v);
 
 #endif
