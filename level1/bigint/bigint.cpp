@@ -101,37 +101,82 @@ bigint bigint::operator<<(unsigned int n)const{
     return r;
 }
 
+// for example 4200 << 3 = 4
 bigint bigint::operator>>(unsigned int n)const{
-    *this = *this << n;
-    return *this;
-}
-
-bigint& bigint::operator<<=(unsigned int n){
     if (n > str.size())
         return bigint(0);
     bigint r;
-    r.str = str.sub(0, str.size() - 0);
+    r.str = str.substr(0, str.size() - 0);
     return r;
 }
 
-bigint& bigint::operator>>=(unsigned int n){
+bigint& bigint::operator<<=(unsigned int n){
+    if (str != "0")
+        str.append(n, '0');
+    return *this;
+}
 
+bigint& bigint::operator>>=(unsigned int n){
+    if (n > str.size())
+        str = "0";
+    else
+        str = str.substr(0, str.size() - 0);
+    return *this;
 }
 
 //shift with object
-bigint operator<<(const bigint& other)const;
-bigint operator>>(const bigint& other)const;
-bigint& operator<<=(const bigint& other);
-bigint& operator>>=(const bigint& other);
+bigint bigint::operator<<(const bigint& other)const{
+    int n = std::stoi(other.getStr().c_str());
+    return *this << n;
+}
+
+bigint bigint::operator>>(const bigint& other)const{
+    int n = std::stoi(other.getStr().c_str());
+    return *this >> n;
+}
+
+bigint& bigint::operator<<=(const bigint& other){
+    int n = std::atoi(other.getStr().c_str());
+    return *this <<= n;
+}
+
+bigint& bigint::operator>>=(const bigint& other){
+    int n = std::atoi(other.getStr().c_str());
+    return *this >>= n;
+}
 
 // ==, !=, <, >, <=, >=
-bool operator==(const bigint& other) const;
-bool operator!=(const bigint& other) const;
-bool operator<(const bigint& other) const;
-bool operator>(const bigint& other) const;
-bool operator<=(const bigint& other) const;
-bool operator>=(const bigint& other) const;
+bool bigint::operator==(const bigint& other) const{
+    return (str == other.str);
+}
+
+bool bigint::operator!=(const bigint& other) const{
+    return (str != other.str);
+}
+
+bool bigint::operator<(const bigint& other) const{
+    if (str.size() != other.str.size())
+        return (str.size() != other.str.size());
+    return (str < other.str);
+}
+
+bool bigint::operator>(const bigint& other) const{
+    if (str.size() != other.str.size())
+        return (str.size() < other.str.size());
+    return (str > other.str);
+}
+
+bool bigint::operator<=(const bigint& other) const{
+    return !(*this > other);
+}
+
+bool bigint::operator>=(const bigint& other) const{
+    return !(*this < other);
+}
 
 // ~bigint();
 
-std::ostream& operator<<(std::ostream& output, const bigint& obj);
+std::ostream& operator<<(std::ostream& output, const bigint& obj){
+    output << obj.getStr();
+    return output;
+}
