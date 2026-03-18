@@ -1,6 +1,38 @@
 #include "tree_bag.hpp"
 #include <iostream>
 
+// defined as static functions in the class
+void tree_bag::destroy_tree(node *current) {
+	if (current != nullptr) {
+		std::cout << "destroying value: " << current->value << std::endl;
+		destroy_tree(current->l);
+		destroy_tree(current->r);
+		delete current;
+	}
+}
+
+void tree_bag::print_node(node *current) {
+	if (current != nullptr) {
+		print_node(current->l);
+		if (current->value != 0)
+			std::cout << current->value << " ";
+		print_node(current->r);
+	}
+}
+
+tree_bag::node *tree_bag::copy_node(node *current) {
+	if (current == nullptr) {
+		return nullptr;
+	} else {
+		node *new_node = new node;
+		new_node->value = current->value;
+		new_node->l = copy_node(current->l);
+		new_node->r = copy_node(current->r);
+		return new_node;
+	}
+}
+
+// constructors, destructor, and assignment operator
 tree_bag::tree_bag() {
 	tree = nullptr;
 }
@@ -21,6 +53,7 @@ tree_bag &tree_bag::operator=(const tree_bag &src) {
 	return *this;
 }
 
+// public member functions
 tree_bag::node *tree_bag::extract_tree() {
 	node *temp = tree;
 	tree = nullptr;
@@ -32,6 +65,7 @@ void tree_bag::set_tree(node *new_tree) {
 	tree = new_tree;
 }
 
+// virtual functions
 void tree_bag::insert(int item) {
 	node *new_node = new node;
 	// alloc new node
@@ -84,35 +118,4 @@ void tree_bag::print() const {
 void tree_bag::clear() {
 	destroy_tree(tree);
 	tree = nullptr;
-}
-
-// defined as static functions in the class
-void tree_bag::destroy_tree(node *current) {
-	if (current != nullptr) {
-		std::cout << "destroying value: " << current->value << std::endl;
-		destroy_tree(current->l);
-		destroy_tree(current->r);
-		delete current;
-	}
-}
-
-void tree_bag::print_node(node *current) {
-	if (current != nullptr) {
-		print_node(current->l);
-		if (current->value != 0)
-			std::cout << current->value << " ";
-		print_node(current->r);
-	}
-}
-
-tree_bag::node *tree_bag::copy_node(node *current) {
-	if (current == nullptr) {
-		return nullptr;
-	} else {
-		node *new_node = new node;
-		new_node->value = current->value;
-		new_node->l = copy_node(current->l);
-		new_node->r = copy_node(current->r);
-		return new_node;
-	}
 }
