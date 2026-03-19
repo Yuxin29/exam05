@@ -21,6 +21,18 @@ Once end of file is reached, your program must simulate a game of life on this
 board and print the result in stdout (each cell alive will be represented by
 the character 'O' and each dead cell will be represented by a space)
 each cell outside of the array will be considered dead
+
+如果是活细胞（'O'）：
+    - 周围活细胞少于 2 → 死亡（孤独）
+    - 周围活细胞是 2 或 3 → 继续存活
+    - 周围活细胞多于 3 → 死亡（过度拥挤）
+⚪ 如果是死细胞（空格）：
+    - 周围活细胞正好是 3 → 变成活细胞（繁殖）
+
+📍 邻居说明
+    - 每个格子最多有 8 个邻居（上下左右 + 四个对角）
+    - 超出棋盘边界的格子，一律视为死细胞
+
 Example:
 $> echo 'sdxddssaaww' | ./a.out 5 5 0 | cat -e
 $
