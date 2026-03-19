@@ -1,10 +1,21 @@
 #include "searchable_bag.hpp"
 
+#include "array_bag.hpp"
+#include "tree_bag.hpp"
+#include "searchable_array_bag.hpp"
+#include "searchable_tree_bag.hpp"
+#include "bag.hpp"
+
+#include "searchable_array_bag.hpp"
+#include "searchable_tree_bag.hpp"
+#include "set.hpp"
+
 #include <iostream>
 
 int main(int argc, char **argv) {
   if (argc == 1)
     return 1;
+
   searchable_bag *t = new searchable_tree_bag;
   searchable_bag *a = new searchable_array_bag;
 
@@ -12,6 +23,7 @@ int main(int argc, char **argv) {
     t->insert(atoi(argv[i]));
     a->insert(atoi(argv[i]));
   }
+  
   t->print();
   a->print();
 
