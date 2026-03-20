@@ -1,7 +1,7 @@
 #include "life.h"
 
 // create a default grid full of ' '
-char	*create_grid(int w, int h)
+char	*malloc_grid(int w, int h)
 {
 	char	*grid;
 	int		i = 0;
@@ -14,7 +14,7 @@ char	*create_grid(int w, int h)
 	return (grid);
 }
 
-void	draw(t_game *g)
+void	draw_grid(t_game *g)
 {
 	int		x = 0;
 	int		y = 0;
@@ -24,7 +24,14 @@ void	draw(t_game *g)
 
 	while (read(0, &c, 1) > 0)
 	{
-		if (c != 'x'){
+		if (c == 'x')
+        {
+			pen = !pen;
+			if (pen)
+				g->grid[y * g->width + x] = 'O';
+		}
+        else
+        {
 			if (c == 'w' && y > 0)
 				y--;
 			else if (c == 's' && y < g->height - 1)
@@ -36,11 +43,23 @@ void	draw(t_game *g)
 			if (pen)
 				g->grid[y * g->width + x] = 'O';
 		}
-        else{
-			pen = !pen;
-			if (pen)
-				g->grid[y * g->width + x] = 'O';
+	}
+}
+
+void	print_grid(t_game *g)
+{
+	int	x;
+	int	y;
+
+	y = 0;
+	while (y < g->height){
+		x = 0;
+		while (x < g->width){
+			write(1, &g->grid[y * g->width + x], 1);
+			x++;
 		}
+		write(1, "\n", 1);
+		y++;
 	}
 }
 
@@ -58,12 +77,10 @@ int	count_neighbors(t_game *g, int x, int y)
 		{
 			if (i == 0 && j == 0)
 				j++;
-			else
-			{
+			else{
 				int nx = x + j;
 				int ny = y + i;
-				if (nx >= 0 && nx < g->width && ny >= 0 && ny < g->height)
-				{
+				if (nx >= 0 && nx < g->width && ny >= 0 && ny < g->height){
 					if (g->grid[ny * g->width + nx] == 'O')
 						count++;
 				}
@@ -82,7 +99,7 @@ void	step(t_game *g)
 	int		y;
 	int		n;
 
-	new = create_grid(g->width, g->height);
+	new = malloc_grid(g->width, g->height);
 	y = 0;
 	while (y < g->height)
 	{
@@ -90,13 +107,11 @@ void	step(t_game *g)
 		while (x < g->width)
 		{
 			n = count_neighbors(g, x, y);
-			if (g->grid[y * g->width + x] == 'O')
-			{
+			if (g->grid[y * g->width + x] == 'O'){
 				if (n == 2 || n == 3)
 					new[y * g->width + x] = 'O';
 			}
-			else
-			{
+			else{
 				if (n == 3)
 					new[y * g->width + x] = 'O';
 			}
@@ -108,25 +123,6 @@ void	step(t_game *g)
 	g->grid = new;
 }
 
-void	print_grid(t_game *g)
-{
-	int	x;
-	int	y;
-
-	y = 0;
-	while (y < g->height)
-	{
-		x = 0;
-		while (x < g->width)
-		{
-			write(1, &g->grid[y * g->width + x], 1);
-			x++;
-		}
-		write(1, "\n", 1);
-		y++;
-	}
-}
-
 int	main(int ac, char **av)
 {
 	t_game	g;
@@ -134,17 +130,16 @@ int	main(int ac, char **av)
 
 	if (ac != 4)
 		return (1);
-
 	g.width = atoi(av[1]);
 	g.height = atoi(av[2]);
-
 	iter = atoi(av[3]);
-
-	g.grid = create_grid(g.width, g.height);
-	if (!g.grid)
+    if (g.width <= 0 || g.height <= 0 || iter < 0)
 		return (1);
 
-	draw(&g);
+	g.grid = malloc_grid(g.width, g.height);
+	if (!g.grid)
+		return (1);
+	draw_grid(&g);
 
 	while (iter > 0){
 		step(&g);
