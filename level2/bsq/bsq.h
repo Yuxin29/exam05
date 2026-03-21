@@ -16,4 +16,11 @@ typedef struct s_map{
     char full;
 }   t_map;
 
+typedef struct s_square {
+    int x;
+    int y;
+    int size;
+} t_square;
+
+
 # endif 
