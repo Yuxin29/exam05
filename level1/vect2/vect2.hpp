@@ -49,7 +49,7 @@ public:
         return vect2(-x, -y);
     }
 
-    //increment / decrement
+    //PRE-increment / decrement
     vect2& operator++() {
         ++x;
         ++y;
