@@ -1,3 +1,5 @@
 g++ main.cpp bigint.cpp -o program
 
 g++ -I. main.cpp bigint.cpp -o program
+
+./program
